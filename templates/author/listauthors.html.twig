@@ -1,0 +1,38 @@
+{% if listauthors is empty and listauthors is defined %}
+table is empty
+{% else %}
+
+<table border="3">
+    <tr>
+        <td>id</td>
+        <td>username</td>
+        <td>picture</td>
+        <td>email</td>
+        <td>nbbooks</td>
+        <td>details</td>
+    </tr>
+{% for i in listauthors %}
+    <tr>  
+        <td>{{i.id}}</td>
+        <td>{{i.username | upper}}</td>
+        <td><img src="{{asset(i.picture)}}" width="100" height="100"></td>
+        <td>{{i.email}}</td>
+        <td>{{i.nb_books}}</td>
+        <td><a href="{{path('app_detailsauthor',{'id':i.id})}}">details</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endif %}
+
+les nbr des auteurs est:{{listauthors |length}}
+<br>
+
+{% set s=0 %}
+
+{% for n in listauthors %}
+
+{% set s=s+n.nb_books%}
+{% endfor %}
+
+le nbr des livres est : {{s}}
